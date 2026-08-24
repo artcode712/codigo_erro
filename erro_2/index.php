@@ -74,13 +74,13 @@ if (isset($_POST['atualizar'])) {
     $estoque = $_POST['estoque'];
 
     $sql = "UPDATE produtos
-            SET nome = ?, categoria = ?, preco = ?
+            SET nome = ?, categoria = ?, preco = ?, estoque = ?
             WHERE id = ?";
 
     $stmt = $conn->prepare($sql);
 
     $stmt->bind_param(
-        "ssdi",
+        "ssdii",
         $nome,
         $categoria,
         $preco,
